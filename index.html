@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>マイキャラメーカー（テスト）</title>
+  <style>
+    /* 画面全体の背景や配置 */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      margin: 0;
+      padding: 20px 16px;
+      background: #fff5f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0 0 14px;
+      color: #d63384;
+    }
+
+    /* キャラを表示する1000x1000の正方形エリア */
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(214, 51, 132, 0.12);
+    }
+
+    /* 重ねるパーツ画像（全部同じ1000x1000枠にぴったり重ねる） */
+    .stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    /* 重なり順（数字が大きい方が手前） */
+    .layer-body { z-index: 1; }
+    .layer-face { z-index: 2; }
+
+    /* ボタンエリア */
+    .controls {
+      width: 100%;
+      max-width: 400px;
+      margin-top: 18px;
+    }
+
+    .label {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      padding: 9px 16px;
+      border: 1.5px solid #f59fc4;
+      background: #ffffff;
+      color: #c22574;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.active {
+      background: #ff5ca2;
+      color: #ffffff;
+      border-color: #ff5ca2;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>マイキャラメーカー（テスト）</h1>
+
+  <!-- ★ 画像が重なって表示される場所 -->
+  <div class="stage">
+    <!-- 素体（固定） -->
+    <img id="body-img" class="layer-body" src="images/body.png" alt="素体" />
+    <!-- 顔（ボタンで切り替わる） -->
+    <img id="face-img" class="layer-face" src="images/face_01.png" alt="顔" />
+  </div>
+
+  <!-- ★ 切り替えボタンの場所 -->
+  <div class="controls">
+    <div class="label">かお・め</div>
+    <div class="btn-group" id="face-buttons">
+      <!-- 顔パーツを増やしたいときは、この <button> の行をコピーして増やす -->
+      <button type="button" class="active" data-src="images/face_01.png">表情1</button>
+      <button type="button" data-src="images/face_02.png">表情2</button>
+    </div>
+  </div>
+
+  <script>
+    // ボタンが押されたら顔パーツの画像を切り替える処理
+    const buttons = document.querySelectorAll('#face-buttons button');
+    const faceImg = document.getElementById('face-img');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        faceImg.src = btn.dataset.src;
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
